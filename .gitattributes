@@ -1,0 +1,5 @@
+# Normalize line endings: CubeMX regenerates with CRLF, the repo keeps LF.
+* text=auto eol=lf
+*.ioc text eol=lf
+*.png binary
+*.zip binary

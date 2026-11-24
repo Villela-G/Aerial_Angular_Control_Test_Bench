@@ -1,58 +1,36 @@
-# Educational Bench for Angular Aero Control of Multirotors
+| Author | Last editor | Last modified |
+|---|---|---|
+| André Carmona Hernandes | Guilherme Villela | 2026-11-09 |
 
-This repository contains the code associated with an open-source educational test bench designed to study and validate attitude control strategies in multirotor systems.
+# educational\_aerial\_bench
 
-The platform reproduces the angular dynamics of a drone around a single rotational axis (1-DOF), enabling safe, low-cost, and repeatable experiments using real propulsion hardware and embedded sensing.
+Esse projeto serve para controlar a bancada de testes para aprendizado de controladores e sistemas embarcados com foco em drone.
 
-🔗 **Full documentation:**
-https://villela-g.github.io/educational_bench_for_angular_aero_control_of_multirotors/
+## Firmware
 
----
+V1 (release `v1.0`) has three builds, chosen at compile time with `APP_MODE`
+(see [docs/architecture/README.md](docs/architecture/README.md)): the motor
+acquisition sequence (default: load cell and motor Hall counts for the thrust
+and RPM curves), the arm angle PID in three forms, and the arm encoder ground
+truth. After boot, press the blue B1 button to open the temporary serial menu
+on the ST-LINK virtual COM port (115200 8N1): it picks the motor or the PID
+form, or calibrates the ESCs. Reset the board to choose another option.
+Procedures are in [docs/runbooks](docs/runbooks/README.md).
 
-## Code Overview
+V1 has the thrust and RPM curves of the left motor only. The right motor Hall
+board was fixed on 2026-11-09 (#71); its curve is not measured yet.
 
-The repository is organized into two main components:
+## Opening in STM32CubeIDE
 
-### STM32 Control Firmware
+The IDE project files (`.project`, `.cproject`, `Drivers/`, linker scripts)
+are gitignored, so each clone creates them once:
 
-This firmware implements the control loop of the test bench, including:
+1. Clone into a folder named `educational_aerial_bench` (same as the `.ioc`).
+2. Open `educational_aerial_bench.ioc` in STM32CubeMX (toolchain
+   STM32CubeIDE) and click *Generate Code*. Requires the STM32Cube FW_F4
+   1.28.3 pack.
+3. In STM32CubeIDE, with a workspace **outside** the repo: *File > Import >
+   General > Existing Projects into Workspace*, root = the repo folder,
+   "Copy projects into workspace" unchecked.
 
-* Sensor acquisition
-* Signal processing
-* Actuator control
-
-It runs on an STM32-based platform and serves as a reference implementation for real-time control of the system. Depending on the specific hardware configuration, adjustments may be required.
-
----
-
-### Sensor Validation Codes (Arduino)
-
-Individual test codes are provided for each sensor used in the platform. These scripts allow independent verification of sensor functionality before full system integration.
-
-The following sensors are covered:
-
-* Hall effect sensor
-* BMP280 (pressure)
-* DHT22 (temperature and humidity)
-* Potentiometer (angular position)
-
-These codes are particularly useful for debugging, calibration, and educational purposes.
-
-**Note:** These scripts are intended for validation only and are not optimized for real-time control or final deployment.
-
----
-
-## Purpose
-
-This repository supports the reproducibility of the hardware platform by providing accessible and modular code for both control and instrumentation. It is intended for students, researchers, and developers interested in:
-
-* Control systems for aerial robotics
-* System identification and actuator characterization
-* Embedded systems and sensor integration
-* Hardware-in-the-loop experimentation
-
----
-
-## License
-
-This project is part of an open-source hardware initiative. Please refer to the repository license for usage and distribution terms.
+Never pick the repo folder as the workspace, and remove any stray `.metadata/`.

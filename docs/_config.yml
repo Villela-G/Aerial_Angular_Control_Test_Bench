@@ -1,9 +1,0 @@
-title: Drone Bench Platform
-description: Educational Bench for Angular Aero Control of Multirotors
-
-header_pages:
-  - assembly.md
-  - electronics.md
-  - hardware.md
-  - bom.md
-  - code.md
